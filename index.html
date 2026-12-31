@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constitution of India | भारत का संविधान</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1e3a8a;
+      --accent: #ea580c;
+      --green: #15803d;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --primary: #60a5fa;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Tricolor Top Accent Bar */
+    .tricolor-bar {
+      height: 5px;
+      background: linear-gradient(90deg, #ff9933 33.3%, #ffffff 33.3%, #ffffff 66.6%, #138808 66.6%);
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .lang-group {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .btn {
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .controls {
+      margin-top: 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    input[type="search"], select {
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    input[type="search"] {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    main {
+      padding: 1rem;
+    }
+
+    .preamble-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .preamble-box h2 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .article-num {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .part-badge {
+      font-size: 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      color: var(--muted);
+    }
+
+    .title-en, .title-hi {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .desc-en, .desc-hi {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .lang-hi {
+      color: var(--text);
+    }
+
+    /* Language Visibility Modes */
+    body.mode-en .lang-hi { display: none; }
+    body.mode-hi .lang-en { display: none; }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body class="mode-both">
+
+  <div class="tricolor-bar"></div>
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <h1>Constitution of India | भारत का संविधान</h1>
+        <div class="lang-group">
+          <button class="btn active" onclick="setLang('both', this)">Both / दोनों</button>
+          <button class="btn" onclick="setLang('en', this)">English</button>
+          <button class="btn" onclick="setLang('hi', this)">हिन्दी</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input type="search" id="searchInput" placeholder="Search Article, Keyword, or अनुच्छेद..." oninput="renderArticles()" />
+        <select id="partFilter" onchange="renderArticles()">
+          <option value="ALL">All Parts / सभी भाग</option>
+          <option value="Part I">Part I - Union & Territory / संघ और उसका राज्यक्षेत्र</option>
+          <option value="Part II">Part II - Citizenship / नागरिकता</option>
+          <option value="Part III">Part III - Fundamental Rights / मूल अधिकार</option>
+          <option value="Part IV">Part IV - DPSP / नीति निदेशक तत्व</option>
+          <option value="Part IVA">Part IVA - Fundamental Duties / मूल कर्तव्य</option>
+          <option value="Part V">Part V - The Union / संघ</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Preamble Section -->
+    <section class="preamble-box">
+      <h2>Preamble / उद्देशिका</h2>
+      <p class="desc-en lang-en">
+        <strong>WE, THE PEOPLE OF INDIA</strong>, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, LIBERTY, EQUALITY, and FRATERNITY...
+      </p>
+      <p class="desc-hi lang-hi">
+        <strong>हम, भारत के लोग</strong>, भारत को एक संपूर्ण प्रभुत्व-संपन्न समाजवादी पंथनिरपेक्ष लोकतंत्रात्मक गणराज्य बनाने के लिए, तथा उसके समस्त नागरिकों को: सामाजिक, आर्थिक और राजनैतिक न्याय, विचार, अभिव्यक्ति, विश्वास, धर्म और उपासना की स्वतंत्रता, प्रतिष्ठा और अवसर की समता प्राप्त कराने के लिए...
+      </p>
+    </section>
+
+    <!-- Articles List Container -->
+    <div id="articlesContainer"></div>
+  </main>
+
+  <footer>
+    Open-Source Constitutional Law Repository | Hosted on GitHub Pages
+  </footer>
+
+  <script>
+    // Add more Articles to this array to expand your repository
+    const constitutionData = [
+      {
+        part: "Part I",
+        numEn: "Article 1",
+        numHi: "अनुच्छेद 1",
+        titleEn: "Name and territory of the Union",
+        titleHi: "संघ का नाम और राज्यक्षेत्र",
+        descEn: "India, that is Bharat, shall be a Union of States.",
+        descHi: "इंडिया, अर्थात भारत, राज्यों का संघ होगा।"
+      },
+      {
+        part: "Part II",
+        numEn: "Article 5",
+        numHi: "अनुच्छेद 5",
+        titleEn: "Citizenship at the commencement of the Constitution",
+        titleHi: "संविधान के प्रारंभ पर नागरिकता",
+        descEn: "Defines who became a citizen of India at the commencement of the Constitution (26 January 1950).",
+        descHi: "संविधान के प्रारंभ (26 जनवरी 1950) पर भारत की नागरिकता की शर्तों को परिभाषित करता है।"
+      },
+      {
+        part: "Part III",
+        numEn: "Article 14",
+        numHi: "अनुच्छेद 14",
+        titleEn: "Equality before law",
+        titleHi: "विधि के समक्ष समता",
+        descEn: "The State shall not deny to any person equality before the law or the equal protection of the laws within the territory of India.",
+        descHi: "राज्य, भारत के राज्यक्षेत्र में किसी व्यक्ति को विधि के समक्ष समता से या विधियों के समान संरक्षण से वंचित नहीं करेगा।"
+      },
+      {
+        part: "Part III",
+        numEn: "Article 19",
+        numHi: "अनुच्छेद 19",
+        titleEn: "Protection of certain rights regarding freedom of speech, etc.",
+        titleHi: "वाक्-स्वातंत्र्य आदि विषयक कुछ अधिकारों का संरक्षण",
+        descEn: "Guarantees six fundamental freedoms including speech and expression, peaceful assembly, association, movement, residence, and profession.",
+        descHi: "सभी नागरिकों को वाक् और अभिव्यक्ति की स्वतंत्रता, शांतिपूर्ण सम्मेलन, संगम बनाने, संचरण, निवास और वृत्ति की स्वतंत्रता का अधिकार देता है।"
+      },
+      {
+        part: "Part III",
+        numEn: "Article 21",
+        numHi: "अनुच्छेद 21",
+        titleEn: "Protection of life and personal liberty",
+        titleHi: "प्राण और दैहिक स्वतंत्रता का संरक्षण",
+        descEn: "No person shall be deprived of his life or personal liberty except according to procedure established by law.",
+        descHi: "किसी व्यक्ति को, उसके प्राण या दैहिक स्वतंत्रता से विधि द्वारा स्थापित प्रक्रिया के अनुसार ही वंचित किया जाएगा, अन्यथा नहीं।"
+      },
+      {
+        part: "Part III",
+        numEn: "Article 32",
+        numHi: "अनुच्छेद 32",
+        titleEn: "Remedies for enforcement of rights conferred by this Part",
+        titleHi: "इस भाग द्वारा प्रदत्त अधिकारों को प्रवर्तित कराने के लिए उपचार",
+        descEn: "Grants the right to move the Supreme Court for the enforcement of Fundamental Rights through writs (Habeas Corpus, Mandamus, Prohibition, Quo Warranto, Certiorari).",
+        descHi: "मूल अधिकारों को लागू कराने के लिए उच्चतम न्यायालय में समावेदन करने का अधिकार (बन्दी प्रत्यक्षीकरण, परमादेश, प्रतिषेध, अधिकार-पृच्छा और उत्प्रेषण रिट) प्रदान करता है।"
+      },
+      {
+        part: "Part IV",
+        numEn: "Article 44",
+        numHi: "अनुच्छेद 44",
+        titleEn: "Uniform civil code for the citizens",
+        titleHi: "नागरिकों के लिए एक समान सिविल संहिता",
+        descEn: "The State shall endeavour to secure for the citizens a uniform civil code throughout the territory of India.",
+        descHi: "राज्य, भारत के समस्त राज्यक्षेत्र में नागरिकों के लिए एक समान सिविल संहिता प्राप्त कराने का प्रयास करेगा।"
+      },
+      {
+        part: "Part IVA",
+        numEn: "Article 51A",
+        numHi: "अनुच्छेद 51क",
+        titleEn: "Fundamental Duties",
+        titleHi: "मूल कर्तव्य",
+        descEn: "Lists 11 fundamental duties of every citizen of India, including respecting the Constitution, National Flag, and National Anthem.",
+        descHi: "भारत के प्रत्येक नागरिक के 11 मूल कर्तव्यों का उल्लेख करता है, जिसमें संविधान, राष्ट्रध्वज और राष्ट्रगान का आदर करना शामिल है।"
+      },
+      {
+        part: "Part V",
+        numEn: "Article 52",
+        numHi: "अनुच्छेद 52",
+        titleEn: "The President of India",
+        titleHi: "भारत का राष्ट्रपति",
+        descEn: "There shall be a President of India.",
+        descHi: "भारत का एक राष्ट्रपति होगा।"
+      }
+    ];
+
+    function setLang(mode, btn) {
+      document.body.className = "mode-" + mode;
+      document.querySelectorAll(".lang-group .btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function renderArticles() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const selectedPart = document.getElementById("partFilter").value;
+      const container = document.getElementById("articlesContainer");
+
+      const filtered = constitutionData.filter(item => {
+        const matchesPart = selectedPart === "ALL" || item.part === selectedPart;
+        const searchableText = `${item.numEn} ${item.numHi} ${item.titleEn} ${item.titleHi} ${item.descEn} ${item.descHi}`.toLowerCase();
+        return matchesPart && searchableText.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--muted); padding:2rem;">No matching articles found / कोई परिणाम नहीं मिला।</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div class="card-header">
+            <span class="article-num">
+              <span class="lang-en">${item.numEn}</span>
+              <span class="lang-hi"> (${item.numHi})</span>
+            </span>
+            <span class="part-badge">${item.part}</span>
+          </div>
+          <div class="title-en lang-en">${item.titleEn}</div>
+          <div class="desc-en lang-en">${item.descEn}</div>
+          <div class="title-hi lang-hi">${item.titleHi}</div>
+          <div class="desc-hi lang-hi">${item.descHi}</div>
+        </article>
+      `).join("");
+    }
+
+    // Initial render
+    renderArticles();
+  </script>
+
+</body>
+</html>
